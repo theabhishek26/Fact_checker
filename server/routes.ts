@@ -111,7 +111,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json({ jobId: job.id, status: "queued" });
     } catch (error) {
       console.error("Upload failed:", error);
-      res.status(500).json({ error: error.message || "Upload failed" });
+      const errorMessage = error instanceof Error ? error.message : "Upload failed";
+      res.status(500).json({ error: errorMessage });
     }
   });
 

@@ -43,7 +43,8 @@ export class AnalysisService {
 
         } catch (error) {
           console.error(`Task ${task} failed:`, error);
-          results[task] = { error: error.message, confidence: 0 };
+          const errorMessage = error instanceof Error ? error.message : "Task failed";
+          results[task] = { error: errorMessage, confidence: 0 };
         }
       }
 
@@ -60,8 +61,9 @@ export class AnalysisService {
 
     } catch (error) {
       console.error("Analysis failed:", error);
-      await storage.updateAnalysisJobStatus(jobId, "failed", 0, null, error.message);
-      broadcastUpdate({ jobId, status: "failed", error: error.message });
+      const errorMessage = error instanceof Error ? error.message : "Analysis failed";
+      await storage.updateAnalysisJobStatus(jobId, "failed", 0, null, errorMessage);
+      broadcastUpdate({ jobId, status: "failed", error: errorMessage });
     }
   }
 

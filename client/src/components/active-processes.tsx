@@ -21,7 +21,7 @@ export default function ActiveProcesses() {
       setActiveJobs(prev => 
         prev.map(job => 
           job.id === data.jobId 
-            ? { ...job, status: data.status, progress: data.progress }
+            ? { ...job, status: data.status || job.status, progress: data.progress ?? job.progress }
             : job
         )
       );

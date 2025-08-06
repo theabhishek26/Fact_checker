@@ -69,7 +69,11 @@ export class MemStorage implements IStorage {
 
   async createUser(insertUser: InsertUser): Promise<User> {
     const id = randomUUID();
-    const user: User = { ...insertUser, id };
+    const user: User = { 
+      ...insertUser, 
+      id,
+      role: insertUser.role || "journalist"
+    };
     this.users.set(id, user);
     return user;
   }
@@ -125,6 +129,7 @@ export class MemStorage implements IStorage {
     const result: AnalysisResult = {
       ...insertResult,
       id,
+      processingTime: insertResult.processingTime || null,
       createdAt: new Date()
     };
     this.analysisResults.set(id, result);
