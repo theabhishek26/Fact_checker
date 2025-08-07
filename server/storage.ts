@@ -48,6 +48,60 @@ export class MemStorage implements IStorage {
     };
     this.users.set(defaultUser.id, defaultUser);
 
+    // Initialize sample analysis jobs
+    const sampleJob1: AnalysisJob = {
+      id: randomUUID(),
+      userId: defaultUser.id,
+      filename: "climate-change-article.txt",
+      contentType: "text/plain",
+      status: "completed",
+      progress: 100,
+      results: {
+        sentiment: { label: "NEGATIVE", confidence: 0.82 },
+        classification: { label: "politics", confidence: 0.91 },
+        bias: { bias_detected: true, confidence: 0.67, analysis: "Potential bias indicators found" },
+        summarization: { summary: "Climate change impacts are accelerating globally, requiring immediate policy action to mitigate environmental damage.", confidence: 0.85 }
+      },
+      error: null,
+      createdAt: new Date(Date.now() - 2 * 60 * 60 * 1000), // 2 hours ago
+      completedAt: new Date(Date.now() - 2 * 60 * 60 * 1000 + 5 * 60 * 1000) // completed 5 minutes later
+    };
+
+    const sampleJob2: AnalysisJob = {
+      id: randomUUID(),
+      userId: defaultUser.id,
+      filename: "tech-innovation-report.pdf",
+      contentType: "application/pdf",
+      status: "completed",
+      progress: 100,
+      results: {
+        sentiment: { label: "POSITIVE", confidence: 0.74 },
+        classification: { label: "technology", confidence: 0.96 },
+        bias: { bias_detected: false, confidence: 0.23, analysis: "Low bias detected" },
+        summarization: { summary: "New AI developments are revolutionizing industries, creating opportunities for enhanced productivity and innovation.", confidence: 0.88 }
+      },
+      error: null,
+      createdAt: new Date(Date.now() - 4 * 60 * 60 * 1000), // 4 hours ago
+      completedAt: new Date(Date.now() - 4 * 60 * 60 * 1000 + 3 * 60 * 1000)
+    };
+
+    const sampleJob3: AnalysisJob = {
+      id: randomUUID(),
+      userId: defaultUser.id,
+      filename: "market-analysis.txt",
+      contentType: "text/plain",
+      status: "processing",
+      progress: 65,
+      results: null,
+      error: null,
+      createdAt: new Date(Date.now() - 10 * 60 * 1000), // 10 minutes ago
+      completedAt: null
+    };
+
+    this.analysisJobs.set(sampleJob1.id, sampleJob1);
+    this.analysisJobs.set(sampleJob2.id, sampleJob2);
+    this.analysisJobs.set(sampleJob3.id, sampleJob3);
+
     // Initialize system stats
     this.systemStats = {
       id: randomUUID(),
