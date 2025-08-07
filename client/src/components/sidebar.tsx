@@ -9,7 +9,8 @@ import {
   History, 
   Bot,
   Users,
-  Eye
+  Eye,
+  Clock
 } from "lucide-react";
 
 const navigationItems = [
@@ -17,7 +18,7 @@ const navigationItems = [
     section: "Analysis",
     items: [
       { href: "/", icon: BarChart3, label: "Dashboard" },
-      { href: "/analysis", icon: Newspaper, label: "Content Analysis" },
+      { href: "/content-analysis", icon: Newspaper, label: "Content Analysis" },
       { href: "/fact-check", icon: Shield, label: "Fact Checking" },
       { href: "/multi-language", icon: Globe, label: "Multi-Language" },
     ]
@@ -26,14 +27,14 @@ const navigationItems = [
     section: "Processing",
     items: [
       { href: "/upload", icon: Upload, label: "Content Upload" },
-      { href: "/queue", icon: Settings, label: "Processing Queue" },
+      { href: "/queue", icon: Clock, label: "Processing Queue" },
       { href: "/history", icon: History, label: "History" },
     ]
   },
   {
     section: "Settings",
     items: [
-      { href: "/models", icon: Bot, label: "AI Models" },
+      { href: "/ai-models", icon: Bot, label: "AI Models" },
       { href: "/team", icon: Users, label: "Team" },
       { href: "/settings", icon: Settings, label: "Settings" },
     ]
