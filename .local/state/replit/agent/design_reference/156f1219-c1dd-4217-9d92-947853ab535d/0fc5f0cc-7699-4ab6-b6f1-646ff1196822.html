@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NewsLens Pro - AI-Powered Newsroom Intelligence Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'slate-850': '#1a202c',
+                        'slate-950': '#0a0f1a',
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+<body class="bg-slate-950 text-slate-50 font-inter overflow-x-hidden">
+    <!-- @COMPONENT: MainLayout -->
+    <div class="flex h-screen">
+        <!-- @COMPONENT: Sidebar -->
+        <div class="w-64 bg-slate-900 border-r border-slate-800 flex flex-col">
+            <!-- @COMPONENT: Logo -->
+            <div class="p-6 border-b border-slate-800">
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-eye text-white text-sm"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-bold text-slate-50">NewsLens Pro</h1>
+                        <p class="text-xs text-slate-400">AI Newsroom Intelligence</p>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: Logo -->
+
+            <!-- @COMPONENT: Navigation -->
+            <nav class="flex-1 px-4 py-6 space-y-2">
+                <div class="mb-6">
+                    <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">Analysis</h3>
+                    <a href="#" class="flex items-center px-3 py-2 text-sm font-medium text-blue-400 bg-blue-400/10 rounded-lg">
+                        <i class="fas fa-chart-line w-5 h-5 mr-3"></i>
+                        Dashboard
+                    </a>
+                    <a href="#" class="flex items-center px-3 py-2 text-sm font-medium text-slate-300 hover:text-slate-50 hover:bg-slate-800 rounded-lg">
+                        <i class="fas fa-newspaper w-5 h-5 mr-3"></i>
+                        Content Analysis
+                    </a>
+                    <a href="#" class="flex items-center px-3 py-2 text-sm font-medium text-slate-300 hover:text-slate-50 hover:bg-slate-800 rounded-lg">
+                        <i class="fas fa-shield-alt w-5 h-5 mr-3"></i>
+                        Fact Checking
+                    </a>
+                    <a href="#" class="flex items-center px-3 py-2 text-sm font-medium text-slate-300 hover:text-slate-50 hover:bg-slate-800 rounded-lg">
+                        <i class="fas fa-globe w-5 h-5 mr-3"></i>
+                        Multi-Language
+                    </a>
+                </div>
+
+                <div class="mb-6">
+                    <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">Processing</h3>
+                    <a href="#" class="flex items-center px-3 py-2 text-sm font-medium text-slate-300 hover:text-slate-50 hover:bg-slate-800 rounded-lg">
+                        <i class="fas fa-upload w-5 h-5 mr-3"></i>
+                        Content Upload
+                    </a>
+                    <a href="#" class="flex items-center px-3 py-2 text-sm font-medium text-slate-300 hover:text-slate-50 hover:bg-slate-800 rounded-lg">
+                        <i class="fas fa-cogs w-5 h-5 mr-3"></i>
+                        Processing Queue
+                    </a>
+                    <a href="#" class="flex items-center px-3 py-2 text-sm font-medium text-slate-300 hover:text-slate-50 hover:bg-slate-800 rounded-lg">
+                        <i class="fas fa-history w-5 h-5 mr-3"></i>
+                        History
+                    </a>
+                </div>
+
+                <div>
+                    <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">Settings</h3>
+                    <a href="#" class="flex items-center px-3 py-2 text-sm font-medium text-slate-300 hover:text-slate-50 hover:bg-slate-800 rounded-lg">
+                        <i class="fas fa-robot w-5 h-5 mr-3"></i>
+                        AI Models
+                    </a>
+                    <a href="#" class="flex items-center px-3 py-2 text-sm font-medium text-slate-300 hover:text-slate-50 hover:bg-slate-800 rounded-lg">
+                        <i class="fas fa-users w-5 h-5 mr-3"></i>
+                        Team
+                    </a>
+                    <a href="#" class="flex items-center px-3 py-2 text-sm font-medium text-slate-300 hover:text-slate-50 hover:bg-slate-800 rounded-lg">
+                        <i class="fas fa-cog w-5 h-5 mr-3"></i>
+                        Settings
+                    </a>
+                </div>
+            </nav>
+            <!-- @END_COMPONENT: Navigation -->
+
+            <!-- @COMPONENT: UserProfile -->
+            <div class="p-4 border-t border-slate-800">
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 bg-emerald-500 rounded-full flex items-center justify-center">
+                        <span class="text-sm font-medium text-white">JD</span>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-medium text-slate-50" data-bind="user.name">Jane Doe</p>
+                        <p class="text-xs text-slate-400" data-bind="user.role">Senior Journalist</p>
+                    </div>
+                    <button class="text-slate-400 hover:text-slate-50">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: UserProfile -->
+        </div>
+        <!-- @END_COMPONENT: Sidebar -->
+
+        <!-- @COMPONENT: MainContent -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- @COMPONENT: Header -->
+            <header class="bg-slate-900 border-b border-slate-800 px-6 py-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-50">Dashboard</h2>
+                        <p class="text-sm text-slate-400">Real-time newsroom intelligence and content analysis</p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <!-- @COMPONENT: QuickActions -->
+                        <button class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors" data-event="click:openUploadModal">
+                            <i class="fas fa-plus mr-2"></i>
+                            Analyze Content
+                        </button>
+                        <button class="bg-slate-800 hover:bg-slate-700 text-slate-300 p-2 rounded-lg transition-colors">
+                            <i class="fas fa-bell"></i>
+                        </button>
+                        <button class="bg-slate-800 hover:bg-slate-700 text-slate-300 p-2 rounded-lg transition-colors">
+                            <i class="fas fa-search"></i>
+                        </button>
+                        <!-- @END_COMPONENT: QuickActions -->
+                    </div>
+                </div>
+            </header>
+            <!-- @END_COMPONENT: Header -->
+
+            <!-- @COMPONENT: DashboardContent -->
+            <main class="flex-1 overflow-y-auto p-6 bg-slate-950">
+                <!-- @COMPONENT: StatsGrid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-slate-900 rounded-xl p-6 border border-slate-800">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-slate-400">Articles Analyzed</p>
+                                <p class="text-2xl font-bold text-slate-50" data-bind="stats.articlesAnalyzed">1,247</p>
+                                <p class="text-sm text-emerald-400 mt-1">
+                                    <i class="fas fa-arrow-up mr-1"></i>
+                                    +12% vs last week
+                                </p>
+                            </div>
+                            <div class="w-12 h-12 bg-blue-500/20 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-newspaper text-blue-400 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900 rounded-xl p-6 border border-slate-800">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-slate-400">Sentiment Score</p>
+                                <p class="text-2xl font-bold text-slate-50" data-bind="stats.sentimentScore">7.3/10</p>
+                                <p class="text-sm text-amber-400 mt-1">
+                                    <i class="fas fa-minus mr-1"></i>
+                                    Neutral trend
+                                </p>
+                            </div>
+                            <div class="w-12 h-12 bg-emerald-500/20 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-heart text-emerald-400 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900 rounded-xl p-6 border border-slate-800">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-slate-400">Fact Checks</p>
+                                <p class="text-2xl font-bold text-slate-50" data-bind="stats.factChecks">89</p>
+                                <p class="text-sm text-red-400 mt-1">
+                                    <i class="fas fa-exclamation-triangle mr-1"></i>
+                                    3 flagged
+                                </p>
+                            </div>
+                            <div class="w-12 h-12 bg-amber-500/20 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-shield-alt text-amber-400 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900 rounded-xl p-6 border border-slate-800">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-slate-400">Processing Queue</p>
+                                <p class="text-2xl font-bold text-slate-50" data-bind="stats.queueLength">12</p>
+                                <p class="text-sm text-slate-400 mt-1">
+                                    <i class="fas fa-clock mr-1"></i>
+                                    ~8 min remaining
+                                </p>
+                            </div>
+                            <div class="w-12 h-12 bg-purple-500/20 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-hourglass-half text-purple-400 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- @END_COMPONENT: StatsGrid -->
+
+                <!-- @COMPONENT: MainDashboardGrid -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+                    <!-- @COMPONENT: RecentAnalysis -->
+                    <div class="lg:col-span-2 bg-slate-900 rounded-xl border border-slate-800">
+                        <div class="p-6 border-b border-slate-800">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-lg font-semibold text-slate-50">Recent Analysis</h3>
+                                <button class="text-blue-400 hover:text-blue-300 text-sm font-medium">View All</button>
+                            </div>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <!-- @MAP: recentAnalysis.map(item => ( -->
+                            <div class="flex items-start space-x-4 p-4 rounded-lg hover:bg-slate-800/50 transition-colors cursor-pointer">
+                                <div class="w-12 h-12 bg-slate-800 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-image text-slate-400"></i>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <h4 class="text-sm font-medium text-slate-50 truncate" data-mock="true">Climate Summit Coverage: Visual Analysis Complete</h4>
+                                    <p class="text-xs text-slate-400 mt-1" data-mock="true">Processed 23 images, 4 videos • Object detection, scene analysis</p>
+                                    <div class="flex items-center space-x-4 mt-2">
+                                        <span class="text-xs bg-emerald-500/20 text-emerald-400 px-2 py-1 rounded">High Confidence</span>
+                                        <span class="text-xs text-slate-500" data-mock="true">2 minutes ago</span>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-sm font-medium text-slate-50">96.7%</div>
+                                    <div class="text-xs text-slate-400">Accuracy</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4 p-4 rounded-lg hover:bg-slate-800/50 transition-colors cursor-pointer">
+                                <div class="w-12 h-12 bg-slate-800 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-microphone text-slate-400"></i>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <h4 class="text-sm font-medium text-slate-50 truncate" data-mock="true">Interview Transcription: Mayor Press Conference</h4>
+                                    <p class="text-xs text-slate-400 mt-1" data-mock="true">45-minute audio • Speech recognition, speaker identification</p>
+                                    <div class="flex items-center space-x-4 mt-2">
+                                        <span class="text-xs bg-blue-500/20 text-blue-400 px-2 py-1 rounded">Processing</span>
+                                        <span class="text-xs text-slate-500" data-mock="true">8 minutes ago</span>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-sm font-medium text-slate-50">73%</div>
+                                    <div class="text-xs text-slate-400">Complete</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4 p-4 rounded-lg hover:bg-slate-800/50 transition-colors cursor-pointer">
+                                <div class="w-12 h-12 bg-slate-800 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-file-alt text-slate-400"></i>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <h4 class="text-sm font-medium text-slate-50 truncate" data-mock="true">Economic Report Analysis: Sentiment & Bias Detection</h4>
+                                    <p class="text-xs text-slate-400 mt-1" data-mock="true">12,000 words • Text classification, summarization</p>
+                                    <div class="flex items-center space-x-4 mt-2">
+                                        <span class="text-xs bg-amber-500/20 text-amber-400 px-2 py-1 rounded">Review Needed</span>
+                                        <span class="text-xs text-slate-500" data-mock="true">15 minutes ago</span>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-sm font-medium text-slate-50">87.2%</div>
+                                    <div class="text-xs text-slate-400">Confidence</div>
+                                </div>
+                            </div>
+                            <!-- @END_MAP )) -->
+                        </div>
+                    </div>
+                    <!-- @END_COMPONENT: RecentAnalysis -->
+
+                    <!-- @COMPONENT: RealTimeMonitoring -->
+                    <div class="bg-slate-900 rounded-xl border border-slate-800">
+                        <div class="p-6 border-b border-slate-800">
+                            <h3 class="text-lg font-semibold text-slate-50">Real-Time Monitoring</h3>
+                            <p class="text-sm text-slate-400">Live news sentiment tracking</p>
+                        </div>
+                        <div class="p-6">
+                            <!-- @COMPONENT: SentimentChart -->
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm text-slate-400">Positive</span>
+                                    <span class="text-sm font-medium text-emerald-400">34%</span>
+                                </div>
+                                <div class="w-full bg-slate-800 rounded-full h-2">
+                                    <div class="bg-emerald-500 h-2 rounded-full" style="width: 34%"></div>
+                                </div>
+
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm text-slate-400">Neutral</span>
+                                    <span class="text-sm font-medium text-amber-400">51%</span>
+                                </div>
+                                <div class="w-full bg-slate-800 rounded-full h-2">
+                                    <div class="bg-amber-500 h-2 rounded-full" style="width: 51%"></div>
+                                </div>
+
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm text-slate-400">Negative</span>
+                                    <span class="text-sm font-medium text-red-400">15%</span>
+                                </div>
+                                <div class="w-full bg-slate-800 rounded-full h-2">
+                                    <div class="bg-red-500 h-2 rounded-full" style="width: 15%"></div>
+                                </div>
+                            </div>
+                            <!-- @END_COMPONENT: SentimentChart -->
+
+                            <!-- @COMPONENT: TrendingTopics -->
+                            <div class="mt-8">
+                                <h4 class="text-sm font-semibold text-slate-50 mb-4">Trending Topics</h4>
+                                <div class="space-y-3">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-sm text-slate-300" data-mock="true">Climate Policy</span>
+                                        <span class="text-xs bg-emerald-500/20 text-emerald-400 px-2 py-1 rounded">+24%</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-sm text-slate-300" data-mock="true">Economic Growth</span>
+                                        <span class="text-xs bg-blue-500/20 text-blue-400 px-2 py-1 rounded">+12%</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-sm text-slate-300" data-mock="true">Tech Innovation</span>
+                                        <span class="text-xs bg-amber-500/20 text-amber-400 px-2 py-1 rounded">+8%</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-sm text-slate-300" data-mock="true">Healthcare</span>
+                                        <span class="text-xs bg-purple-500/20 text-purple-400 px-2 py-1 rounded">+5%</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- @END_COMPONENT: TrendingTopics -->
+                        </div>
+                    </div>
+                    <!-- @END_COMPONENT: RealTimeMonitoring -->
+                </div>
+                <!-- @END_COMPONENT: MainDashboardGrid -->
+
+                <!-- @COMPONENT: ProcessingPipeline -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                    <!-- @COMPONENT: ActiveProcesses -->
+                    <div class="bg-slate-900 rounded-xl border border-slate-800">
+                        <div class="p-6 border-b border-slate-800">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-lg font-semibold text-slate-50">Active Processes</h3>
+                                <span class="text-xs bg-blue-500/20 text-blue-400 px-2 py-1 rounded">6 Running</span>
+                            </div>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <div class="flex items-center space-x-4 p-4 bg-slate-800/50 rounded-lg">
+                                <div class="w-8 h-8 bg-blue-500/20 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-video text-blue-400 text-sm"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="text-sm font-medium text-slate-50" data-mock="true">Video Analysis: Breaking News</h4>
+                                    <p class="text-xs text-slate-400" data-mock="true">Object detection, scene understanding</p>
+                                    <div class="w-full bg-slate-700 rounded-full h-1.5 mt-2">
+                                        <div class="bg-blue-500 h-1.5 rounded-full" style="width: 67%"></div>
+                                    </div>
+                                </div>
+                                <span class="text-xs text-slate-400">67%</span>
+                            </div>
+
+                            <div class="flex items-center space-x-4 p-4 bg-slate-800/50 rounded-lg">
+                                <div class="w-8 h-8 bg-emerald-500/20 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-language text-emerald-400 text-sm"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="text-sm font-medium text-slate-50" data-mock="true">Translation: Spanish Articles</h4>
+                                    <p class="text-xs text-slate-400" data-mock="true">Multi-language processing</p>
+                                    <div class="w-full bg-slate-700 rounded-full h-1.5 mt-2">
+                                        <div class="bg-emerald-500 h-1.5 rounded-full" style="width: 23%"></div>
+                                    </div>
+                                </div>
+                                <span class="text-xs text-slate-400">23%</span>
+                            </div>
+
+                            <div class="flex items-center space-x-4 p-4 bg-slate-800/50 rounded-lg">
+                                <div class="w-8 h-8 bg-purple-500/20 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-compress-alt text-purple-400 text-sm"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="text-sm font-medium text-slate-50" data-mock="true">Summarization: Research Papers</h4>
+                                    <p class="text-xs text-slate-400" data-mock="true">Document summarization</p>
+                                    <div class="w-full bg-slate-700 rounded-full h-1.5 mt-2">
+                                        <div class="bg-purple-500 h-1.5 rounded-full" style="width: 89%"></div>
+                                    </div>
+                                </div>
+                                <span class="text-xs text-slate-400">89%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- @END_COMPONENT: ActiveProcesses -->
+
+                    <!-- @COMPONENT: ModelPerformance -->
+                    <div class="bg-slate-900 rounded-xl border border-slate-800">
+                        <div class="p-6 border-b border-slate-800">
+                            <h3 class="text-lg font-semibold text-slate-50">AI Model Performance</h3>
+                            <p class="text-sm text-slate-400">HuggingFace models status</p>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <div class="flex items-center justify-between p-3 bg-slate-800/30 rounded-lg">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-2 h-2 bg-emerald-500 rounded-full"></div>
+                                    <span class="text-sm text-slate-50" data-mock="true">Text Classification</span>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-sm font-medium text-emerald-400">98.2%</div>
+                                    <div class="text-xs text-slate-400">Accuracy</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between p-3 bg-slate-800/30 rounded-lg">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-2 h-2 bg-emerald-500 rounded-full"></div>
+                                    <span class="text-sm text-slate-50" data-mock="true">Image Analysis</span>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-sm font-medium text-emerald-400">94.7%</div>
+                                    <div class="text-xs text-slate-400">Accuracy</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between p-3 bg-slate-800/30 rounded-lg">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-2 h-2 bg-amber-500 rounded-full"></div>
+                                    <span class="text-sm text-slate-50" data-mock="true">Speech Recognition</span>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-sm font-medium text-amber-400">87.3%</div>
+                                    <div class="text-xs text-slate-400">Accuracy</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between p-3 bg-slate-800/30 rounded-lg">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-2 h-2 bg-emerald-500 rounded-full"></div>
+                                    <span class="text-sm text-slate-50" data-mock="true">Translation</span>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-sm font-medium text-emerald-400">96.1%</div>
+                                    <div class="text-xs text-slate-400">Accuracy</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between p-3 bg-slate-800/30 rounded-lg">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-2 h-2 bg-red-500 rounded-full"></div>
+                                    <span class="text-sm text-slate-50" data-mock="true">Video Processing</span>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-sm font-medium text-red-400">72.8%</div>
+                                    <div class="text-xs text-slate-400">Degraded</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- @END_COMPONENT: ModelPerformance -->
+                </div>
+                <!-- @END_COMPONENT: ProcessingPipeline -->
+
+                <!-- @COMPONENT: QuickAnalysisSection -->
+                <div class="bg-slate-900 rounded-xl border border-slate-800 mb-8">
+                    <div class="p-6 border-b border-slate-800">
+                        <h3 class="text-lg font-semibold text-slate-50">Quick Analysis</h3>
+                        <p class="text-sm text-slate-400">Drag & drop content for instant AI analysis</p>
+                    </div>
+                    <div class="p-6">
+                        <div class="border-2 border-dashed border-slate-700 rounded-lg p-8 text-center hover:border-slate-600 transition-colors cursor-pointer">
+                            <div class="w-16 h-16 bg-slate-800 rounded-lg flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-cloud-upload-alt text-slate-400 text-2xl"></i>
+                            </div>
+                            <h4 class="text-lg font-medium text-slate-50 mb-2">Drop files here to analyze</h4>
+                            <p class="text-sm text-slate-400 mb-4">Supports text, images, audio, video, and documents</p>
+                            <div class="flex items-center justify-center space-x-4 text-xs text-slate-500">
+                                <span><i class="fas fa-file-alt mr-1"></i>TXT</span>
+                                <span><i class="fas fa-image mr-1"></i>JPG/PNG</span>
+                                <span><i class="fas fa-video mr-1"></i>MP4</span>
+                                <span><i class="fas fa-microphone mr-1"></i>MP3</span>
+                                <span><i class="fas fa-file-pdf mr-1"></i>PDF</span>
+                            </div>
+                            <button class="mt-4 bg-blue-500 hover:bg-blue-600 text-white px-6 py-2 rounded-lg text-sm font-medium transition-colors" data-implementation="Should open file picker">
+                                Browse Files
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- @END_COMPONENT: QuickAnalysisSection -->
+            </main>
+            <!-- @END_COMPONENT: DashboardContent -->
+        </div>
+        <!-- @END_COMPONENT: MainContent -->
+    </div>
+    <!-- @END_COMPONENT: MainLayout -->
+
+    <!-- @COMPONENT: NotificationToast -->
+    <!-- @STATE: showNotification:boolean = false -->
+    <div class="fixed top-4 right-4 bg-slate-800 border border-slate-700 rounded-lg p-4 shadow-lg max-w-sm transform translate-x-full transition-transform duration-300" id="notification-toast">
+        <div class="flex items-start space-x-3">
+            <div class="w-8 h-8 bg-blue-500/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                <i class="fas fa-check text-blue-400"></i>
+            </div>
+            <div class="flex-1">
+                <h4 class="text-sm font-medium text-slate-50">Analysis Complete</h4>
+                <p class="text-xs text-slate-400 mt-1">Video content processed successfully</p>
+            </div>
+            <button class="text-slate-400 hover:text-slate-50" onclick="hideNotification()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: NotificationToast -->
+
+    <script>
+        // TODO: Implement real-time data updates, WebSocket connections, and API integrations
+        (function() {
+            // Mock real-time updates for demonstration
+            function updateStats() {
+                // This would connect to real APIs and WebSocket for live updates
+                console.log('Updating real-time statistics...');
+            }
+
+            function showNotification(message, type = 'success') {
+                // This would handle real notification system
+                console.log(`Showing ${type} notification: ${message}`);
+            }
+
+            function hideNotification() {
+                const toast = document.getElementById('notification-toast');
+                if (toast) {
+                    toast.classList.add('translate-x-full');
+                }
+            }
+
+            // Initialize dashboard
+            function initDashboard() {
+                // This would initialize real-time connections, load user data, etc.
+                console.log('Dashboard initialized');
+                
+                // Mock real-time updates every 30 seconds
+                setInterval(updateStats, 30000);
+            }
+
+            // Initialize when DOM is loaded
+            document.addEventListener('DOMContentLoaded', initDashboard);
+            
+            // Expose functions globally for demo purposes
+            window.hideNotification = hideNotification;
+        })();
+    </script>
+</body>
+</html>
